@@ -8,57 +8,7 @@ Analyze your search performance, plan content strategy, write SEO-optimized arti
 
 ## How It Works
 
-```
- YOU
-  |
-  |  /setup                          "Set up my site"
-  |  /seo-pipeline auto              "Write the best article for me"
-  |  /gsc-insight                    "What are my rankings?"
-  |  /google-analytics-insight       "How much traffic this week?"
-  v
-
- ┌─────────────────────────────────────────────────────────────────────┐
- │                        CLAUDE CODE                                  │
- │                                                                     │
- │  ┌─────────────────────────────────────────────────────────────┐   │
- │  │                    /seo-pipeline                             │   │
- │  │                         |                                    │   │
- │  │              ┌──────────┴──────────┐                        │   │
- │  │              v                     v                        │   │
- │  │     ┌────────────────┐   ┌─────────────────┐               │   │
- │  │     │  seo-planner   │   │ seo-article-    │               │   │
- │  │     │  (strategist)  │   │ writer          │               │   │
- │  │     │                │   │ (content)       │               │   │
- │  │     │  Orchestrates: │   └────────┬────────┘               │   │
- │  │     │  ┌──────────┐  │            |                        │   │
- │  │     │  │gsc-      │  │            v                        │   │
- │  │     │  │insight   │  │   ┌─────────────────┐               │   │
- │  │     │  │(Search   │  │   │ seo-publisher   │               │   │
- │  │     │  │Console)  │  │   │ (QC + publish)  │               │   │
- │  │     │  ├──────────┤  │   └────────┬────────┘               │   │
- │  │     │  │ga4-      │  │            |                        │   │
- │  │     │  │insight   │  │            v                        │   │
- │  │     │  │(Analytics│  │     ┌──────────────┐                │   │
- │  │     │  │)        │  │     │ Webflow CMS  │                │   │
- │  │     │  └──────────┘  │     └──────────────┘                │   │
- │  │     └────────────────┘                                      │   │
- │  └─────────────────────────────────────────────────────────────┘   │
- │                                                                     │
- │  Skills:                                                            │
- │  ┌──────────────┬──────────────┬──────────────┬──────────────┐     │
- │  │ publish-to-  │ article-     │ check-       │ find-article-│     │
- │  │ webflow      │ components   │ cannibaliz.  │ images       │     │
- │  └──────────────┴──────────────┴──────────────┴──────────────┘     │
- │                                                                     │
- │  MCP Servers:                                                       │
- │  ┌──────────┬──────────┬──────────┬──────────┐                     │
- │  │   GSC    │   GA4    │ Webflow  │ Unsplash │                     │
- │  └──────────┴──────────┴──────────┴──────────┘                     │
- └─────────────────────────────────────────────────────────────────────┘
-                              |
-                              v
-                     YOUR LIVE WEBSITE
-```
+![How It Works — SEO Agent Stack Architecture](How%20It%20Works.jpeg)
 
 ---
 

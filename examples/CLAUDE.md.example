@@ -1,0 +1,228 @@
+# Paris Dental Clinic — SEO Project
+
+## Configuration
+
+| Variable | Value |
+|----------|-------|
+| **Site URL** | `https://www.paris-dental-clinic.fr` |
+| **Site Name** | `Paris Dental Clinic` |
+| **Sector** | `dental / healthcare` |
+| **Content Language** | `fr` |
+| **CSS Prefix** | `ss-` |
+
+## Credentials & Connections
+
+| Resource | Identifier |
+|----------|-----------|
+| **Webflow Site ID** | `6794d97f3d3f3dc62d759999` |
+| **Webflow Workspace ID** | `678d0d96dbbed3f790329999` |
+| **GA4 Property ID** | `312456789` |
+| **GSC Property** | `sc-domain:paris-dental-clinic.fr` |
+
+## Webflow CMS Collections
+
+| Collection | ID | Slug | Items |
+|------------|----|------|-------|
+| **Articles** (blog) | `6794d97f3d3f3dc62d75aaaa` | `/blog` | 8 |
+| **Treatments** | `6794d97f3d3f3dc62d75bbbb` | `/soins` | 12 |
+| **Conditions** | `6831b8a755c69ed39ea7cccc` | `/pathologies` | 24 |
+
+### CMS Schema — Articles
+
+| Field | Type | Required | Notes |
+|-------|------|----------|-------|
+| `name` | PlainText | yes | Article title |
+| `slug` | PlainText | yes | URL slug |
+| `meta-description` | PlainText | yes | Max 150 characters |
+| `short-info` | PlainText | yes | Short description |
+| `category` | PlainText | yes | Category |
+| `thumb-image` | Image | yes | Thumbnail — 416x258 px |
+| `main-image` | Image | yes | Hero image — 1296x600 px |
+| `details` | RichText | yes | Article content (HTML) |
+
+### CMS Schema — Treatments
+
+| Field | Type | Required | Notes |
+|-------|------|----------|-------|
+| `name` | PlainText | yes | Treatment name |
+| `slug` | PlainText | yes | URL slug |
+| `meta-title` | PlainText | yes | SEO meta title |
+| `meta-description` | PlainText | yes | SEO meta description |
+| `sub-title` | PlainText | no | Subtitle |
+| `thumb-image` | Image | no | Thumbnail — 306x320 px |
+| `main-image` | Image | no | Hero image — 1296x600 px |
+| `overview` | RichText | no | Main content |
+| `faq-title-1` to `faq-title-4` | PlainText | no | FAQ titles |
+| `faq-content-1` to `faq-content-4` | RichText | no | FAQ content |
+| `pathologies` | MultiReference | no | Link to Conditions collection |
+
+## Existing Content
+
+### Published Treatments (12)
+
+- Implants dentaires (`/soins/implants-dentaires`)
+- Blanchiment dentaire (`/soins/blanchiment-dentaire`)
+- Orthodontie adulte (`/soins/orthodontie-adulte`)
+- Orthodontie enfant (`/soins/orthodontie-enfant`)
+- Detartrage (`/soins/detartrage`)
+- Couronne dentaire (`/soins/couronne-dentaire`)
+- Facettes dentaires (`/soins/facettes-dentaires`)
+- Extraction dent de sagesse (`/soins/extraction-dent-sagesse`)
+- Protheses dentaires (`/soins/protheses-dentaires`)
+- Endodontie (`/soins/endodontie`)
+- Parodontologie (`/soins/parodontologie`)
+- Chirurgie orale (`/soins/chirurgie-orale`)
+
+### Published Blog Articles (8)
+
+- Combien coute un implant dentaire ? (`/blog/cout-implant-dentaire`)
+- Blanchiment dentaire : guide complet (`/blog/blanchiment-dentaire-guide`)
+- Orthodontie invisible vs bagues (`/blog/orthodontie-invisible-vs-bagues`)
+- Dent de sagesse : quand faut-il operer ? (`/blog/dent-sagesse-quand-operer`)
+- Comment se preparer a une extraction dentaire (`/blog/preparation-extraction-dentaire`)
+- Mal de dent : causes et solutions (`/blog/mal-de-dent-causes-solutions`)
+- Gingivite vs parodontite : differences (`/blog/gingivite-vs-parodontite`)
+- Couronne ou facette : que choisir ? (`/blog/couronne-ou-facette`)
+
+### Static Pages
+
+| Page | URL |
+|------|-----|
+| Home | `/` |
+| Blog | `/blog` |
+| Treatments | `/soins` |
+| Team | `/equipe` |
+| Contact | `/contact` |
+| Book Appointment | `/rendez-vous` |
+| Patient Reviews | `/avis` |
+| Pricing | `/tarifs` |
+
+## URL Structure
+
+- Blog articles: `https://www.paris-dental-clinic.fr/blog/[slug]`
+- Treatments: `https://www.paris-dental-clinic.fr/soins/[slug]`
+- Conditions: `https://www.paris-dental-clinic.fr/pathologies/[slug]`
+
+## Priority Target Keywords
+
+- dentiste Paris, cabinet dentaire Paris
+- implant dentaire Paris, implant dentaire prix
+- blanchiment dentaire, blanchiment dentaire Paris
+- orthodontie adulte, orthodontie invisible
+- couronne dentaire, couronne ceramique
+- extraction dent de sagesse, dent de sagesse douleur
+- detartrage, nettoyage dentaire
+- urgence dentaire Paris, dentiste urgence
+
+## Stack & Tools
+
+| Tool | Usage |
+|------|-------|
+| **Webflow MCP** | CMS management, article/page publication, on-page SEO |
+| **Google Search Console MCP** | Positions, impressions, CTR, search queries |
+| **Google Analytics 4 MCP** | Traffic, engagement, user behavior, events |
+| **Agent seo-planner** | GSC + GA4 analysis, opportunity identification, editorial calendar |
+| **Agent seo-article-writer** | SEO article/page writing, saved locally in `articles/` |
+| **Agent seo-publisher** | Quality control + Webflow CMS publication |
+| **Agent google-analytics-insight** | Dedicated GA4 analysis |
+| **Agent gsc-insight** | Dedicated GSC analysis |
+
+## Available Commands
+
+| Command | Description |
+|---------|-------------|
+| `/setup` | Interactive setup wizard |
+| `/health` | Diagnostic check |
+| `/seo-planner` | Strategic GSC + GA4 cross-analysis |
+| `/seo-article-writer` | Write an SEO article |
+| `/seo-publisher` | QC + publish to Webflow |
+| `/google-analytics-insight` | GA4 traffic analysis |
+| `/gsc-insight` | Search Console analysis |
+| `/seo-pipeline` | Full pipeline |
+| `/report-seo` | Quarterly report |
+
+## Typical Workflow
+
+1. **Quick analysis**: `/gsc-insight` and `/google-analytics-insight` in parallel
+2. **Strategy**: `/seo-planner` to cross GSC + GA4 and plan content
+3. **Writing**: `/seo-article-writer` to create content
+4. **Quality control**: `/seo-publisher` to check everything
+5. **Publication**: `/seo-publisher` publishes to Webflow CMS
+6. **Tracking**: `/gsc-insight` for positions, `/google-analytics-insight` for traffic
+
+---
+
+## Webflow CMS Rules (MANDATORY)
+
+### Content Quality BEFORE Push
+
+- **Accents francais obligatoires** : TOUJOURS verifier les accents corrects (e, e, a, u, c, i, o) AVANT de pousser sur Webflow.
+- **Terminologie dentaire exacte** : utiliser les termes medicaux corrects (endodontie, parodontologie, etc.) tout en gardant un langage accessible aux patients.
+- **Non-breaking spaces**: `&nbsp;` in prices (e.g., `150&nbsp;&euro;`)
+- **French quotation marks**: `&laquo;` and `&raquo;`
+
+### Tables = ALWAYS in Embeds
+
+```html
+<div data-rt-embed-type='true'>
+<style>/* inline CSS */</style>
+<div class="ss-table-wrap">
+  <table class="ss-table">...</table>
+</div>
+</div>
+```
+
+### Webflow CMS API — Required Fields
+
+- `cmsLocaleIds: []` — MANDATORY
+- `isArchived: false` — MANDATORY
+- **Images**: `{url: "...", alt: "..."}`
+
+### Webflow RichText Limitations (CRITICAL)
+
+Stripped: `<input>`, `<select>`, `<button>`, `<form>`
+Preserved: `<script>`, `<style>`, `<div>`, `<span>`, `<a>`, `<table>`, `<ul>/<li>`, `<img>`
+
+## Writing Conventions
+
+- Articles en **francais** avec **accents corrects**
+- Ton professionnel, rassurant et bienveillant pour les patients
+- Vocabulaire dentaire precis mais vulgarise pour le grand public
+- Structure H1 > H2 > H3, meta title < 60 chars, meta description < 155 chars
+- E-E-A-T medical : citer HAS, ADF (Association Dentaire Francaise), Ameli.fr
+
+### Tone & Style
+
+- **Main tone**: `professionnel, rassurant et bienveillant`
+- **Target audience**: `patients anxieux, personnes cherchant un dentiste a Paris`
+- **E-E-A-T strategy**: `citer les recommandations HAS, ADF, et les etudes cliniques. Mentionner l'experience de l'equipe.`
+
+### Component Labels
+
+| Component | Label |
+|-----------|-------|
+| Key Takeaways | `L'essentiel a retenir` |
+| Good to Know | `Bon a savoir` |
+| CTA Button | `Prendre rendez-vous` |
+| CTA URL | `/rendez-vous` |
+
+## SEO Topic Clusters
+
+### 1. Implants & Protheses
+
+- Pillar: Implants dentaires (`/soins/implants-dentaires`)
+- Sub-topics: prix implant, implant vs bridge, implant douleur, implant combien de temps, all-on-4
+
+### 2. Esthetique Dentaire
+
+- Pillar: Blanchiment dentaire (`/soins/blanchiment-dentaire`)
+- Sub-topics: facettes prix, facettes vs blanchiment, sourire Hollywood, blanchiment maison vs cabinet
+
+### 3. Orthodontie
+
+- Pillar: Orthodontie adulte (`/soins/orthodontie-adulte`)
+- Sub-topics: Invisalign vs bagues, orthodontie prix, duree traitement, orthodontie remboursement
+
+### 4. Urgences & Douleurs (blog long-tail)
+
+- Mal de dent la nuit, abces dentaire que faire, dent cassee urgence, gencive qui saigne

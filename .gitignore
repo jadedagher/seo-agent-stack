@@ -1,0 +1,17 @@
+# Claude Code - local files
+.claude/settings.local.json
+.claude/agent-memory/
+.claude/todos/
+
+# Credentials
+*.credentials.json
+.env
+.env.*
+.mcp.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/

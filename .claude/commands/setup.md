@@ -60,16 +60,80 @@ Present the discovered collections and ask the user to confirm:
 
 For each selected collection, use `mcp__webflow__collections_get(collection_id)` to get the full schema (fields, types, required).
 
-**Group 4 — Content context:**
+**Group 4 — Business deep-dive:**
 
-```
-Almost done! A few more things to make the agents work perfectly:
+This is the most important group. These questions give Claude the business context needed to make smart SEO decisions. Ask them **one sub-group at a time**, keeping a conversational tone.
 
-1. What tone should articles use? (e.g., "professional and reassuring", "casual and expert", "corporate")
-2. Who's your target audience? (e.g., "patients", "B2C buyers", "B2B decision makers")
-3. What are your 5-10 main target keywords?
-4. Do you have a specific E-E-A-T strategy? (e.g., "cite medical sources", "reference case studies")
+**4a — Business model & revenue:**
 ```
+Now let's talk about your business so I can tailor the SEO strategy:
+
+1. How do you generate revenue today? (e.g., selling services, e-commerce, SaaS subscriptions, lead generation for sales team, advertising)
+2. What's your main offer / flagship product or service?
+3. What's your average deal size or customer value? (rough range is fine — e.g., "50-200€ per order", "5k-20k€ per contract")
+4. What does your conversion funnel look like? (e.g., visit → contact form → call → sale, visit → free trial → subscription, visit → add to cart → purchase)
+```
+
+**4b — Current acquisition & competition:**
+```
+5. What's your #1 source of new customers today? (e.g., word of mouth, Google Ads, organic search, social media, referrals, marketplaces)
+6. How much organic traffic do you get roughly? (e.g., "almost none", "a few hundred visits/month", "10k+/month" — a rough idea is fine)
+7. Who are your 2-3 main competitors? (URLs if possible — I'll use this for keyword gap analysis)
+8. What makes you different from them? What's your key differentiator?
+```
+
+**4c — Market & geography:**
+```
+9. What's your geographic scope? (e.g., local/city, regional, national, international)
+10. If local/regional: which cities or areas do you serve?
+11. Are there seasonal patterns in your business? (e.g., "summer is peak", "Q4 is slow", "back-to-school rush")
+```
+
+**4d — Content & SEO maturity:**
+```
+12. Have you done SEO before? (e.g., "never", "we tried but stopped", "we have an agency", "we do it in-house")
+13. Do you already have a blog or content section? If yes, how often do you publish?
+14. What are your business goals for the next 6-12 months? (e.g., "double leads", "launch in a new city", "rank for X keyword", "grow traffic 50%")
+```
+
+**4e — Tone, audience & trust signals:**
+```
+Almost done! A few more things to fine-tune the content:
+
+15. What tone should articles use? (e.g., "professional and reassuring", "casual and expert", "corporate and premium")
+16. Who's your target audience? (e.g., "patients aged 30-60", "B2C buyers comparing products", "CTOs evaluating tools")
+17. What are your 5-10 main target keywords? (the ones you'd love to rank #1 for)
+18. What trust signals or expertise can we highlight? (e.g., "cite medical sources HAS/SFR", "X years of experience", "Y certifications", "Z client case studies")
+```
+
+### PHASE 1.5: Analyze & Recommend
+
+After collecting all business answers, **DO NOT just fill in CLAUDE.md mechanically**. Instead:
+
+1. **Analyze the business context** and synthesize insights:
+   - Map the revenue model to SEO intent types (transactional, informational, navigational)
+   - Identify high-value pages based on the conversion funnel
+   - Cross-reference competitors (if URLs given) with the user's keywords to spot gaps
+   - Match geographic scope to local SEO needs (Google Business Profile, local keywords, city pages)
+
+2. **Generate SEO recommendations** and present them to the user:
+   ```
+   Based on what you told me, here's my SEO analysis:
+
+   **Priority strategy**: [e.g., "Local SEO + service pages first, blog second"]
+   **Quick wins**: [e.g., "You're missing city-specific landing pages for your 3 service areas"]
+   **Content priorities**: [ranked list of content types by expected business impact]
+   **Recommended clusters**: [proposed topic clusters based on their business]
+   **Keyword strategy**: [expand their keywords with suggested long-tails, local variants, funnel-stage keywords]
+   ```
+
+3. **Ask for validation** before writing to CLAUDE.md:
+   ```
+   Does this strategy direction look right? I'll use it to configure all the SEO agents.
+   Feel free to adjust anything — this becomes the foundation for all content decisions.
+   ```
+
+4. **Fill CLAUDE.md** with the validated strategy (see the Business Context and SEO Strategy sections in CLAUDE.md)
 
 ### PHASE 2: Auto-Configure
 
@@ -101,11 +165,13 @@ This prevents users from having to manually approve each MCP tool call during no
 
 3. **Fill in `CLAUDE.md`** with all the gathered info:
    - Replace ALL `{{...}}` placeholders with real values
+   - Fill in the **Business Context** section (business model, acquisition, competition, geography, SEO maturity)
+   - Fill in the **SEO Strategy** section with the validated recommendations from Phase 1.5
    - Fill in the collections table with discovered IDs and schemas
    - Add existing content by querying Webflow CMS (`collections_items_list_items` for each collection)
    - Fill in URLs structure based on collection slugs
-   - Add keywords, tone, audience, E-E-A-T strategy
-   - Build the thematic clusters section based on the discovered content and keywords
+   - Add keywords (user's originals + your expanded suggestions), tone, audience, E-E-A-T strategy
+   - Build the thematic clusters section based on the business context, discovered content, and keywords
 
 4. **Discover existing content** from Webflow:
    - List all items in each collection
@@ -137,15 +203,25 @@ Print a final summary:
 === SETUP COMPLETE ===
 
 Site: [name] ([url])
-GSC: Connected ([property])
-GA4: Connected (Property [id])
-Webflow: Connected ([X] collections, [Y] existing items)
-Unsplash: [Connected / Not configured]
+Sector: [sector] | Scope: [geographic scope]
+Revenue model: [model] | Primary channel: [channel]
+
+Connections:
+- GSC: Connected ([property])
+- GA4: Connected (Property [id])
+- Webflow: Connected ([X] collections, [Y] existing items)
+- Unsplash: [Connected / Not configured]
 
 Collections configured:
 - Articles: [name] ([X] items) → /[slug]/
 - Services: [name] ([X] items) → /[slug]/
 - Sub-pages: [name] ([X] items) → /[slug]/
+
+SEO Strategy configured:
+- Priority: [e.g., "Local SEO + service pages"]
+- [X] target keywords (including expanded suggestions)
+- [X] topic clusters defined
+- Business goals: [summary]
 
 You're ready to go! Try these commands:
 - /seo-planner → Analyze your SEO data and plan content
